@@ -17,6 +17,3 @@ Register customer, sign in, select event date and service packages, submit booki
 
 ## Limitations
 SQLite is local to the server; Streamlit Community Cloud storage is not durable across restarts/redeployments. Use an external database for production. Prices are sample INR amounts. No payment, email verification, availability checks, or real vendor integrations. Use fictional customer data. This is a web application, not the JavaFX desktop implementation. Inspired by the event-service workflow of https://github.com/HxnDev/Event-Management-System; independently written Python code.
-
-## Existing repository migration
-Reference fork: https://github.com/Arpitsuiwal/Event-Management-System . Keep the original Java files and license. Upload the four web files to the repository root, leaving the original Readme.md if desired (rename this README to WEB_SETUP.md to avoid confusion). Select app.py in Streamlit Cloud. Original locations, catering, decor vendors and studios are represented by illustrative service packages; this is a functional reimplementation, not a direct port of the original database or email integration.

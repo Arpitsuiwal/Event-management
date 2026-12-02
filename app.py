@@ -52,7 +52,7 @@ page=st.sidebar.radio('Navigation',['Dashboard','Manage bookings'] if role=='Adm
 venues={'Royal Banquet Hall':35000,'Garden Resort':50000,'Conference Centre':20000}
 catering={'Standard vegetarian':500,'Premium buffet':900,'Deluxe buffet':1400}
 decors={'Classic':8000,'Floral':18000,'Luxury':30000}
-photos={'None':0,'Studio photography':10000,'Studio photo + video':22000,'Premium studio package':35000}
+photos={'None':0,'Photography':10000,'Photo + video':22000}
 def records():
     with db() as c:
         return pd.read_sql_query('SELECT * FROM bookings ORDER BY id DESC' if role=='Admin' else 'SELECT * FROM bookings WHERE email=? ORDER BY id DESC',c,params=() if role=='Admin' else (email,))
@@ -70,7 +70,7 @@ elif page=='Book an event':
     with a:
         event=st.selectbox('Event type',['Wedding','Birthday','Corporate event','Conference','Anniversary','Other']); day=st.date_input('Event date',min_value=date.today()); guests=st.number_input('Number of guests',1,2000,100); venue=st.selectbox('Venue',venues)
     with b:
-        food=st.selectbox('Catering',catering); decor=st.selectbox('Decoration',decors); photo=st.selectbox('Studio and photography',photos)
+        food=st.selectbox('Catering',catering); decor=st.selectbox('Decoration',decors); photo=st.selectbox('Photography',photos)
     total=venues[venue]+guests*catering[food]+decors[decor]+photos[photo]
     st.metric('Estimated total',f'₹{total:,}'); st.caption('Illustrative package prices; no online payment is collected.')
     if st.button('Submit booking',type='primary'):
@@ -78,7 +78,7 @@ elif page=='Book an event':
         st.success('Booking submitted. View its status in My bookings.')
 elif page=='Service catalogue':
     st.header('Explore services')
-    for title,items in [('Venues',venues),('Catering (per guest)',catering),('Decoration',decors),('Studio and photography',photos)]:
+    for title,items in [('Venues',venues),('Catering (per guest)',catering),('Decoration',decors),('Photography',photos)]:
         st.subheader(title)
         for col,(label,price) in zip(st.columns(len(items)),items.items()):
             with col: st.metric(label,f'₹{price:,}')
